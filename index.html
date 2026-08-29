@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Royal Haven Hotel</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#faf9f6;
+    color:#222;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 7%;
+
+    background:rgba(20,20,20,.95);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    color:white;
+    font-size:27px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#d8b36a;
+}
+
+nav{
+    display:flex;
+    gap:28px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#d8b36a;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+
+    padding:120px 7% 70px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.60),
+        rgba(0,0,0,.72)
+    ),
+    url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85");
+
+    background-size:cover;
+    background-position:center;
+
+    color:white;
+}
+
+.hero-content{
+    max-width:750px;
+    animation:fadeUp 1s ease;
+}
+
+.hero-content small{
+    color:#d8b36a;
+    font-size:16px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.hero h1{
+    font-size:62px;
+    line-height:1.1;
+    margin:18px 0;
+}
+
+.hero h1 span{
+    color:#d8b36a;
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.8;
+    color:#eeeeee;
+    margin-bottom:35px;
+}
+
+.btn{
+    display:inline-block;
+
+    padding:15px 28px;
+
+    border-radius:4px;
+
+    background:#d8b36a;
+    color:#171717;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    margin-right:10px;
+
+    transition:.3s;
+}
+
+.btn:hover{
+    background:white;
+    transform:translateY(-3px);
+}
+
+/* ================= SECTION ================= */
+
+section{
+    padding:90px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.section-title h2{
+    font-size:40px;
+    margin-bottom:12px;
+}
+
+.section-title p{
+    color:#777;
+    font-size:16px;
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+    display:flex;
+    align-items:center;
+    gap:60px;
+}
+
+.about-image{
+    width:50%;
+}
+
+.about-image img{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+    border-radius:8px;
+    display:block;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.about-content{
+    flex:1;
+}
+
+.about-content h2{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.about-content p{
+    color:#666;
+    line-height:1.9;
+    margin-bottom:15px;
+}
+
+.features{
+    display:flex;
+    gap:20px;
+    margin-top:25px;
+}
+
+.feature{
+    background:#fff;
+    padding:18px;
+    border-radius:6px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.feature h3{
+    font-size:16px;
+    margin-bottom:6px;
+}
+
+.feature p{
+    font-size:13px;
+    margin:0;
+}
+
+/* ================= ROOMS ================= */
+
+.rooms-section{
+    background:#f3f0ea;
+}
+
+.rooms-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.room-card{
+    background:white;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.room-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,.14);
+}
+
+.room-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.room-info{
+    padding:24px;
+}
+
+.room-info h3{
+    font-size:22px;
+    margin-bottom:9px;
+}
+
+.room-info p{
+    color:#777;
+    line-height:1.6;
+    font-size:14px;
+}
+
+.room-price{
+    display:block;
+    margin-top:15px;
+    color:#a57c32;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* ================= AMENITIES ================= */
+
+.amenities{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.amenity{
+    padding:30px 20px;
+    text-align:center;
+    border:1px solid #e6e1d8;
+    background:white;
+    border-radius:8px;
+}
+
+.amenity-icon{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.amenity h3{
+    margin-bottom:8px;
+}
+
+.amenity p{
+    color:#777;
+    font-size:14px;
+    line-height:1.5;
+}
+
+/* ================= GALLERY ================= */
+
+.gallery-section{
+    background:#faf8f4;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.gallery-grid img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:7px;
+    transition:.3s;
+}
+
+.gallery-grid img:hover{
+    transform:scale(1.03);
+}
+
+/* ================= BOOKING ================= */
+
+.booking-section{
+    background:#201d19;
+    color:white;
+    text-align:center;
+}
+
+.booking-box{
+    max-width:800px;
+    margin:auto;
+}
+
+.booking-box h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.booking-box p{
+    color:#d1d1d1;
+    line-height:1.8;
+    margin-bottom:28px;
+}
+
+.booking-details{
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.booking-details div{
+    color:#ddd;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-section{
+    text-align:center;
+    background:#f4eee3;
+}
+
+.contact-box{
+    max-width:700px;
+    margin:auto;
+}
+
+.contact-box h2{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.contact-box p{
+    color:#666;
+    line-height:1.8;
+    margin:8px 0;
+}
+
+.contact-details{
+    margin:25px 0;
+    font-size:17px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#111;
+    color:#aaa;
+    text-align:center;
+    padding:25px;
+}
+
+footer strong{
+    color:#d8b36a;
+}
+
+/* ================= WHATSAPP ================= */
+
+.whatsapp{
+    position:fixed;
+
+    right:22px;
+    bottom:22px;
+
+    width:62px;
+    height:62px;
+
+    border-radius:50%;
+
+    background:#25D366;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:30px;
+
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+
+    z-index:9999;
+
+    transition:.3s;
+}
+
+.whatsapp:hover{
+    transform:scale(1.1);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+    header{
+        padding:15px 5%;
+    }
+
+    nav{
+        gap:12px;
+    }
+
+    nav a{
+        font-size:12px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .about{
+        flex-direction:column;
+    }
+
+    .about-image{
+        width:100%;
+    }
+
+    .rooms-grid{
+        grid-template-columns:1fr;
+    }
+
+    .amenities{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .gallery-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:550px){
+
+    header{
+        position:absolute;
+        flex-direction:column;
+        gap:12px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        padding-top:150px;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    section{
+        padding:65px 6%;
+    }
+
+    .section-title h2,
+    .about-content h2,
+    .contact-box h2,
+    .booking-box h2{
+        font-size:32px;
+    }
+
+    .features{
+        flex-direction:column;
+    }
+
+    .amenities{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        Royal <span>Haven</span>
+    </div>
+
+    <nav>
+
+        <a href="#home">Home</a>
+
+        <a href="#about">About</a>
+
+        <a href="#rooms">Rooms</a>
+
+        <a href="#amenities">Amenities</a>
+
+        <a href="#gallery">Gallery</a>
+
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <small>WELCOME TO ROYAL HAVEN</small>
+
+        <h1>
+            Stay In
+            <span>Comfort & Luxury</span>
+        </h1>
+
+        <p>
+            Experience elegant rooms, warm hospitality and
+            memorable stays at Royal Haven Hotel.
+        </p>
+
+        <a href="#rooms" class="btn">
+            Explore Rooms
+        </a>
+
+        <a href="#booking" class="btn">
+            Book Your Stay
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+    <div class="about">
+
+        <div class="about-image">
+
+            <img
+            src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1000&q=85"
+            alt="Luxury Hotel">
+
+        </div>
+
+
+        <div class="about-content">
+
+            <h2>
+                Your Comfortable Stay
+            </h2>
+
+            <p>
+                Welcome to Royal Haven, a modern hotel designed
+                for guests who value comfort, convenience and
+                warm hospitality.
+            </p>
+
+            <p>
+                From relaxing rooms to thoughtful amenities,
+                we aim to make every stay comfortable and memorable.
+            </p>
+
+            <p>
+                Whether you're travelling for business, a family
+                trip or a weekend getaway, Royal Haven is ready
+                to welcome you.
+            </p>
+
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <h3>⭐ Quality</h3>
+
+                    <p>Comfortable experience.</p>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <h3>🛎️ Service</h3>
+
+                    <p>Friendly hospitality.</p>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <h3>🔒 Comfort</h3>
+
+                    <p>Safe & relaxing stay.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ROOMS ================= -->
+
+<section class="rooms-section" id="rooms">
+
+    <div class="section-title">
+
+        <h2>Our Rooms</h2>
+
+        <p>
+            Choose a room that fits your stay.
+        </p>
+
+    </div>
+
+
+    <div class="rooms-grid">
+
+
+        <div class="room-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85"
+            alt="Deluxe Room">
+
+            <div class="room-info">
+
+                <h3>Deluxe Room</h3>
+
+                <p>
+                    Comfortable room with modern interiors
+                    and everything you need for a relaxing stay.
+                </p>
+
+                <span class="room-price">
+                    ₹2,999 / Night
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="room-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=85"
+            alt="Premium Room">
+
+            <div class="room-info">
+
+                <h3>Premium Room</h3>
+
+                <p>
+                    Spacious room with premium interiors,
+                    comfortable bedding and beautiful views.
+                </p>
+
+                <span class="room-price">
+                    ₹4,499 / Night
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="room-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=85"
+            alt="Luxury Suite">
+
+            <div class="room-info">
+
+                <h3>Luxury Suite</h3>
+
+                <p>
+                    Elegant suite with spacious living areas
+                    and premium hotel amenities.
+                </p>
+
+                <span class="room-price">
+                    ₹6,999 / Night
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= AMENITIES ================= -->
+
+<section id="amenities">
+
+    <div class="section-title">
+
+        <h2>Hotel Amenities</h2>
+
+        <p>
+            Everything you need for a comfortable stay.
+        </p>
+
+    </div>
+
+
+    <div class="amenities">
+
+
+        <div class="amenity">
+
+            <div class="amenity-icon">
+                📶
+            </div>
+
+            <h3>Free Wi-Fi</h3>
+
+            <p>
+                Stay connected throughout your visit.
+            </p>
+
+        </div>
+
+
+        <div class="amenity">
+
+            <div class="amenity-icon">
+                🍽️
+            </div>
+
+            <h3>Restaurant</h3>
+
+            <p>
+                Delicious meals and refreshments.
+            </p>
+
+        </div>
+
+
+        <div class="amenity">
+
+            <div class="amenity-icon">
+                🏊
+            </div>
+
+            <h3>Swimming Pool</h3>
+
+            <p>
+                Relax and enjoy our pool area.
+            </p>
+
+        </div>
+
+
+        <div class="amenity">
+
+            <div class="amenity-icon">
+                🚗
+            </div>
+
+            <h3>Parking</h3>
+
+            <p>
+                Convenient parking for guests.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= GALLERY ================= -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="section-title">
+
+        <h2>Hotel Gallery</h2>
+
+        <p>
+            Take a look at Royal Haven.
+        </p>
+
+    </div>
+
+
+    <div class="gallery-grid">
+
+        <img
+        src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85"
+        alt="Hotel">
+
+        <img
+        src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=85"
+        alt="Room">
+
+        <img
+        src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=85"
+        alt="Suite">
+
+        <img
+        src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=85"
+        alt="Hotel Exterior">
+
+        <img
+        src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=85"
+        alt="Hotel Room">
+
+        <img
+        src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=85"
+        alt="Pool">
+
+    </div>
+
+</section>
+
+
+<!-- ================= BOOKING ================= -->
+
+<section class="booking-section" id="booking">
+
+    <div class="booking-box">
+
+        <h2>
+            Plan Your Stay
+        </h2>
+
+        <p>
+            Make your next trip comfortable and memorable.
+            Contact us to check room availability and
+            booking options.
+        </p>
+
+
+        <div class="booking-details">
+
+            <div>
+                📞 <strong>7030924602</strong>
+            </div>
+
+            <div>
+                🕐 24/7 Reception
+            </div>
+
+            <div>
+                📍 Pune, Maharashtra
+            </div>
+
+        </div>
+
+
+        <a
+        href="tel:+917030924602"
+        class="btn">
+
+            Call For Booking
+
+        </a>
+
+
+        <a
+        href="https://wa.me/917030924602"
+        class="btn"
+        target="_blank">
+
+            WhatsApp Booking
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact-section" id="contact">
+
+    <div class="contact-box">
+
+        <h2>
+            Contact Royal Haven
+        </h2>
+
+        <p>
+            We would be happy to welcome you.
+        </p>
+
+
+        <div class="contact-details">
+
+            <p>
+                📍 FC Road, Pune, Maharashtra
+            </p>
+
+            <p>
+                📞 7030924602
+            </p>
+
+            <p>
+                ✉️ stay@royalhaven.example
+            </p>
+
+            <p>
+                🕐 Reception Open 24/7
+            </p>
+
+        </div>
+
+
+        <a
+        href="tel:+917030924602"
+        class="btn">
+
+            Call Now
+
+        </a>
+
+
+        <a
+        href="https://wa.me/917030924602"
+        class="btn"
+        target="_blank">
+
+            WhatsApp Us
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026
+    <strong>Royal Haven Hotel</strong>
+
+    <br><br>
+
+    Website Designed by
+    <strong>JayTech Studio</strong>
+
+</footer>
+
+
+<!-- ================= WHATSAPP ================= -->
+
+<a
+href="https://wa.me/917030924602"
+target="_blank"
+class="whatsapp"
+title="Chat on WhatsApp">
+
+    💬
+
+</a>
+
+
+</body>
+</html>
